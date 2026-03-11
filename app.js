@@ -61,7 +61,7 @@ const store= MongoStore.create({
   touchAfter:24*3600
 });
 
-store.on("error",()=>{
+store.on("error",(err)=>{
   console.log("error on mongo session store",err);
 });
 
@@ -114,6 +114,8 @@ app.use((err,req,res,next)=>{
   res.status(statusCode).render("error.ejs" ,{message});
 });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, () => {
+  console.log(`server is listening to port ${PORT}`);
 });
